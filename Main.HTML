@@ -1,0 +1,65 @@
+<!--
+//@title: Kshema Orphanage Donation Page
+//@author: Khushi
+//@description: This is a simple HTML file for the Kshema Orphanage donation page. It includes a header with navigation links and a donation section with an image, text, and a button to donate using cryptocurrency. 
+//The JavaScript functions for handling the donation process are imported from an external file called "donate_ethers.js".
+//You can host this dapp on a local server or deploy it to a web hosting service to make it accessible to users.
+// Make sure to include the necessary CSS and JavaScript files for the page to function properly.
+-->
+<html>
+
+<head>
+    <title>Kshema Orphange</title>
+</head>
+<link rel="stylesheet" href="./donate.css">
+
+<script type="module">
+    import {showDonationDiv,checkMetaMask,changebtntxt} from'./donate_ethers.js'; //or import * as donate from './donate_.js'; 
+
+    window.showDonationDiv = showDonationDiv;
+    window.checkMetaMask = checkMetaMask;
+    window.changebtntxt = changebtntxt;
+
+</script>
+
+
+
+<body>
+    <div class="head">
+        <a class="headtext" ;>Home</a>
+        <a onclick="showDonationDiv()" style="cursor:pointer;">Donate</a>
+        <a class="headtext" ;>Adopt</a>
+        <div class="right">
+            <a class="headtext" ;>Learn</a>
+            <a class="headtext" ;>About Us</a>
+            <a class="headtext" ;>Help</a>
+        </div>
+    </div>
+
+
+    <div class="donation-div">
+        <div class="donation-img">
+            <img src="./Emotional Photography.jpeg">
+
+            <div class="donation-text">
+                <h2>Donate to Kshema Kids</h2>
+                <h4>**Donate Now and Help Change a Life**</h4>
+                <p>
+                    Let's come together to make a difference in the <br>
+                     lives of these precious children. Donate today and
+                    help bring hope to their hearts.</p>
+                <h4>**Your Donation Can Make a Difference**</h4>
+                <p>
+                    Every dollar counts, and every donation can make a <br>
+                    significant impact on the life of an orphanage
+                    child. Your generosity <br>can: Give a life to Human Being.</p>
+                <button class="fund" onclick="checkMetaMask();">Donate by Crypto</button>
+                <p class="result" style="color: red;"></p>
+                <input type="number" class="userfundingvalue" min="1" placeholder="Amount(eth)" id="0"
+                    onkeypress="changebtntxt();" />
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
